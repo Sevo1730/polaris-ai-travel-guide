@@ -1,5 +1,5 @@
 import twilio from "twilio";
-import OpenAI from "openai";
+import { ai, MODELS } from "@/lib/ai";
 import { toFile } from "openai";
 import { appendOperatorMessage } from "@/lib/sosIncidents";
 import { chimegeStt } from "@/lib/chimege";
@@ -72,11 +72,12 @@ async function transcribeMn(recordingUrl: string): Promise<string> {
     console.warn("[voice/heard] Chimege STT failed, falling back:", e instanceof Error ? e.message : e);
   }
 
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  const openai = ai;
   const file = await toFile(Buffer.from(audio), "operator.wav", { type: "audio/wav" });
   const text = await openai.audio.transcriptions.create({
     file,
-    model: "gpt-4o-transcribe",
+    model: MODELS.stt,
+    language: "mn",
     prompt: "Энэ бол монгол хэл дээрх яриа.",
     response_format: "text",
   });
@@ -99,9 +100,9 @@ async function fetchRecording(recordingUrl: string): Promise<ArrayBuffer | null>
 
 async function translateToEn(mn: string): Promise<string> {
   try {
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const openai = ai;
     const c = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: MODELS.chat,
       messages: [
         { role: "system", content: "Translate from Mongolian to English. Output only the translation." },
         { role: "user", content: mn },

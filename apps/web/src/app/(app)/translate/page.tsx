@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { SwapIcon } from "@/components/icons";
 import { useOnlineStatus } from "@/context/OnlineStatus";
+import { uuid } from "@/lib/uuid";
 
 type Turn = {
   id: string;
@@ -267,7 +268,7 @@ function OnlineView() {
 
         setTurns((prev) => [
           ...prev,
-          { id: crypto.randomUUID(), spokenLang: lang, spokenText: text, translatedText: translation, audioUrl },
+          { id: uuid(), spokenLang: lang, spokenText: text, translatedText: translation, audioUrl },
         ]);
 
         new Audio(audioUrl).play();

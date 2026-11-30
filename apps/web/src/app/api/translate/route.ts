@@ -1,7 +1,6 @@
-import OpenAI from "openai";
+import { ai, MODELS } from "@/lib/ai";
 import { rateLimit, clientIp, rateLimitResponse } from "@/lib/rateLimit";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const LANG_NAME: Record<string, string> = {
   mn: "Mongolian",
@@ -17,8 +16,8 @@ export async function POST(req: Request) {
     to: "mn" | "en";
   };
 
-  const completion = await openai.chat.completions.create({
-    model: "gpt-4o",
+  const completion = await ai.chat.completions.create({
+    model: MODELS.chat,
     messages: [
       {
         role: "system",

@@ -32,7 +32,7 @@ export async function POST(req: Request) {
 
   // Only the designated admin email may enter
   const adminEmail = process.env.ADMIN_EMAIL;
-  if (adminEmail && data.user.email !== adminEmail) {
+  if (!adminEmail || data.user.email !== adminEmail) {
     await supabase.auth.signOut();
     return NextResponse.json({ error: "Энэ бүртгэлд admin эрх байхгүй" }, { status: 403 });
   }

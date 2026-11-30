@@ -45,7 +45,8 @@ export async function middleware(request: NextRequest) {
     (pathname.startsWith("/api/admin") && !pathname.startsWith("/api/admin/auth"));
   if (isAdminArea) {
     const adminEmail = process.env.ADMIN_EMAIL;
-    if (!user || (adminEmail && user.email !== adminEmail)) {
+    // No ADMIN_EMAIL configured → nobody is admin (fail closed).
+    if (!user || !adminEmail || user.email !== adminEmail) {
       // API calls get a 401; pages redirect to login.
       if (pathname.startsWith("/api/")) {
         return NextResponse.json({ error: "unauthorized" }, { status: 401 });

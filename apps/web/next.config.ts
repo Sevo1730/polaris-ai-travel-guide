@@ -51,6 +51,8 @@ const withPWA = require("next-pwa")({
 });
 
 const nextConfig: NextConfig = {
+  // Allow testing from a phone on the same Wi-Fi (http://192.168.x.x:3000) in dev.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.supabase.co" },

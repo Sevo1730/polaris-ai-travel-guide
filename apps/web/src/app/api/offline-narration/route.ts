@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { ai, AI_API_KEY, MODELS } from "@/lib/ai";
 import { rateLimit, clientIp, rateLimitResponse } from "@/lib/rateLimit";
 
 // Generates Michelle's on-arrival narration for every stop of a route in ONE
@@ -24,9 +24,8 @@ interface StopIn {
 export async function POST(req: Request) {
   if (!rateLimit(`offline-narration:${clientIp(req)}`, 10, 60_000)) return rateLimitResponse();
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    return Response.json({ error: "OPENAI_API_KEY is not configured" }, { status: 500 });
+  if (!AI_API_KEY) {
+    return Response.json({ error: "GROQ_API_KEY / OPENAI_API_KEY is not configured" }, { status: 500 });
   }
 
   try {
@@ -35,13 +34,13 @@ export async function POST(req: Request) {
       return Response.json({ texts: [] });
     }
 
-    const openai = new OpenAI({ apiKey });
+    const openai = ai;
     const list = stops
       .map((s) => `- id: ${s.id} | ${s.name}${s.kind ? ` (${s.kind})` : ""}${s.context ? ` — ${s.context}` : ""}`)
       .join("\n");
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: MODELS.fast,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: SYSTEM_PROMPT },

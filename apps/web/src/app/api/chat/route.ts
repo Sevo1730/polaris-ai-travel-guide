@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import { ai, AI_API_KEY, MODELS } from "@/lib/ai";
 import type {
   ChatCompletionMessageParam,
   ChatCompletionTool,
@@ -225,13 +226,12 @@ const META_DELIM = "\n\nPINEQUEST_META:";
 export async function POST(req: Request) {
   if (!rateLimit(`chat:${clientIp(req)}`, 20, 60_000)) return rateLimitResponse();
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    return Response.json({ error: "OPENAI_API_KEY is not configured" }, { status: 500 });
+  if (!AI_API_KEY) {
+    return Response.json({ error: "GROQ_API_KEY / OPENAI_API_KEY is not configured" }, { status: 500 });
   }
 
   const { messages, location: rawLocation } = (await req.json()) as ChatRequest;
-  const openai = new OpenAI({ apiKey });
+  const openai = ai;
 
   // Only use the GPS fix if it's actually in Mongolia; otherwise plan as pre-arrival.
   const location = inMongolia(rawLocation) ? rawLocation : undefined;
@@ -297,7 +297,7 @@ async function streamConversation(
   const MAX_ROUNDS = 4;
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o",
+      model: MODELS.chat,
       messages: conversation,
       tools: TOOLS,
       stream: true,

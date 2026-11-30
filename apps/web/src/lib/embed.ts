@@ -1,7 +1,10 @@
+import { HAS_OPENAI_EXTRAS } from "@/lib/ai";
+
 const OPENAI_KEY = process.env.OPENAI_API_KEY ?? "";
 
 export async function embed(text: string): Promise<number[] | null> {
-  if (!OPENAI_KEY || !text.trim()) return null;
+  // Groq has no embeddings → return null; callers fall back to keyword/nearby search.
+  if (!HAS_OPENAI_EXTRAS || !OPENAI_KEY || !text.trim()) return null;
   try {
     const res = await fetch("https://api.openai.com/v1/embeddings", {
       method: "POST",

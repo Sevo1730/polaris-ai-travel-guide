@@ -1,9 +1,9 @@
-import OpenAI from "openai";
+import { ai, MODELS } from "@/lib/ai";
 import { toFile } from "openai";
 import { chimegeStt } from "@/lib/chimege";
 import { rateLimit, clientIp, rateLimitResponse } from "@/lib/rateLimit";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = ai;
 
 export async function POST(req: Request) {
   if (!rateLimit(`stt:${clientIp(req)}`, 30, 60_000)) return rateLimitResponse();
@@ -30,7 +30,8 @@ export async function POST(req: Request) {
     const file = await toFile(Buffer.from(audioBuffer), ext, { type: mimeType });
     const text = await openai.audio.transcriptions.create({
       file,
-      model: "gpt-4o-transcribe",
+      model: MODELS.stt,
+      language: "mn",
       prompt: "Энэ бол монгол хэл дээрх яриа.",
       response_format: "text",
     });
@@ -43,7 +44,7 @@ export async function POST(req: Request) {
   const file = await toFile(buf, ext, { type: mimeType });
   const result = await openai.audio.transcriptions.create({
     file,
-    model: "whisper-1",
+    model: MODELS.sttEn,
     response_format: "text",
   });
 

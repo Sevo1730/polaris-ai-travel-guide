@@ -1,7 +1,7 @@
 import OpenAI from "openai";
+import { HAS_OPENAI_EXTRAS } from "@/lib/ai";
 import { rateLimit, clientIp, rateLimitResponse } from "@/lib/rateLimit";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function POST(req: Request) {
   if (!rateLimit(`tts:${clientIp(req)}`, 30, 60_000)) return rateLimitResponse();
@@ -21,10 +21,13 @@ export async function POST(req: Request) {
     // limit) returns a clean status instead of an unhandled 500 — the client
     // (lib/tts) then falls back to the browser voice. The logged message is how
     // you see the REAL cause of a failing /api/tts in the server terminal.
-    if (!process.env.OPENAI_API_KEY) {
-      return Response.json({ error: "Missing OPENAI_API_KEY" }, { status: 500 });
+    // Groq has no TTS — 503 makes the client (lib/tts) use the browser voice.
+    if (!HAS_OPENAI_EXTRAS) {
+      return Response.json({ error: "English TTS needs OPENAI_API_KEY; using browser voice" }, { status: 503 });
     }
     try {
+      // Created here (not at module load) so a missing OPENAI_API_KEY can't crash the build.
+      const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
       const audio = await openai.audio.speech.create({
         model: "tts-1",
         voice: "nova",

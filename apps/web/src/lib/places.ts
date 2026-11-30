@@ -1,4 +1,5 @@
 import { cached } from "@/lib/cache";
+import { uuid } from "@/lib/uuid";
 
 const GOOGLE_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
 
@@ -105,7 +106,7 @@ export async function lookupPlace(name: string): Promise<NearbyPlace | null> {
       const place: PlacesTextResult | undefined = ((await response.json()).places ?? [])[0];
       if (!place) return null;
       return {
-        id: place.id ?? crypto.randomUUID(),
+        id: place.id ?? uuid(),
         name: place.displayName?.text ?? name,
         latitude: place.location?.latitude ?? UB_CENTER.latitude,
         longitude: place.location?.longitude ?? UB_CENTER.longitude,
@@ -160,7 +161,7 @@ export async function nearestPlace(
       const place: PlacesTextResult | undefined = ((await res.json()).places ?? [])[0];
       if (!place) return null;
       return {
-        id: place.id ?? crypto.randomUUID(),
+        id: place.id ?? uuid(),
         name: place.displayName?.text ?? "Unknown",
         latitude: place.location?.latitude ?? latitude,
         longitude: place.location?.longitude ?? longitude,
@@ -232,7 +233,7 @@ export async function findNearbyPlaces(
         const imageUrl = photoMediaUrl(place.photos?.[0]?.name, 400);
         const reviews = mapReviews(place.reviews);
         return {
-          id: place.id ?? crypto.randomUUID(),
+          id: place.id ?? uuid(),
           name: place.displayName?.text ?? "Unknown",
           latitude: lat ?? latitude,
           longitude: lng ?? longitude,
@@ -327,7 +328,7 @@ export async function searchPlacesByText(
             : `https://picsum.photos/seed/${(p.id ?? "x").slice(-4)}/600/400`;
           const { label, tone } = guessCategory(p.types);
           return {
-            id: p.id ?? crypto.randomUUID(),
+            id: p.id ?? uuid(),
             title: p.displayName?.text ?? "Unknown",
             category: label,
             categoryTone: tone,

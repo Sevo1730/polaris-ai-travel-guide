@@ -13,6 +13,7 @@ import { guide } from "@/lib/mockData";
 import { FeatureGate } from "@/components/FeatureGate";
 import { ExploreCard } from "@/components/ExploreCard";
 import type { ExploreSpot } from "@/types";
+import { uuid } from "@/lib/uuid";
 
 // A place Michelle recommends, shown as a card under her reply.
 interface PlaceCard {
@@ -482,7 +483,7 @@ export default function AiPage() {
     if (!trimmed || isLoading) return;
 
     const userMessage: Message = {
-      id: crypto.randomUUID(),
+      id: uuid(),
       role: "user",
       content: trimmed,
     };
@@ -496,7 +497,7 @@ export default function AiPage() {
     const location = coords ?? (await requestLocation());
     if (location && !coords) setCoords(location);
 
-    const assistantId = crypto.randomUUID();
+    const assistantId = uuid();
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -569,7 +570,7 @@ export default function AiPage() {
     datePromptPlanId?: string,
   ) {
     const reply: Message = {
-      id: crypto.randomUUID(),
+      id: uuid(),
       role: "assistant",
       content,
       places,
@@ -672,7 +673,7 @@ export default function AiPage() {
     }
 
     // Save to localStorage — Journey reads from here.
-    const entry = { id: crypto.randomUUID(), title: plan.title, summary: plan.summary, stops: plan.stops ?? [], savedAt: new Date().toISOString(), places };
+    const entry = { id: uuid(), title: plan.title, summary: plan.summary, stops: plan.stops ?? [], savedAt: new Date().toISOString(), places };
     try {
       const prev = JSON.parse(localStorage.getItem("polaris:saved-plans") ?? "[]");
       localStorage.setItem("polaris:saved-plans", JSON.stringify([entry, ...prev]));
