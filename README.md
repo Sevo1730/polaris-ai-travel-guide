@@ -1,8 +1,16 @@
 # 🧭 Polaris — AI Travel Companion for Mongolia
 
+**🔗 Live Demo: [polaris-ai-travel-guide.vercel.app](https://polaris-ai-travel-guide.vercel.app)** — tap **Enter demo** to sign in instantly.
+
 Polaris is an AI-powered travel guide for independent travelers in Mongolia. Instead of a static itinerary, it adapts the day to weather, crowds and how the traveler feels — like having a local friend in your pocket.
 
 > Team project built during **Pinecone Academy — PineQuest S4** (team 3).
+
+## 📱 Screenshots
+
+| Sign in | Home | AI Guide | Interpreter | SOS |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/01-login.jpg" width="160"/> | <img src="docs/screenshots/02-home.jpg" width="160"/> | <img src="docs/screenshots/03-ai-guide.jpg" width="160"/> | <img src="docs/screenshots/04-interpreter.jpg" width="160"/> | <img src="docs/screenshots/05-sos.jpg" width="160"/> |
 
 ## ✨ Features
 - 💬 **AI guide chat** — ask anything about places, culture and transport
@@ -10,7 +18,7 @@ Polaris is an AI-powered travel guide for independent travelers in Mongolia. Ins
 - 🗺️ **Explore & map** — nearby places with Mapbox
 - 📅 **Adaptive journey planning** — plans re-shape around weather & context
 - 🗣️ **Phrase translation** for everyday situations
-- 🆘 **SOS emergency flow** — big tap targets, calm, clear steps
+- 🆘 **SOS emergency call with live translation** — Twilio calls the operator, the traveller's English is spoken in Mongolian (Chimege TTS), the operator's reply is transcribed and translated back
 - 📴 Offline-friendly pages
 
 ## 🛠 Tech Stack
@@ -19,7 +27,9 @@ Polaris is an AI-powered travel guide for independent travelers in Mongolia. Ins
 | Web | Next.js, TypeScript, Tailwind, Zustand, Supabase |
 | Mobile | Expo (React Native), NativeWind, Zustand |
 | API | NestJS, Prisma, PostgreSQL, Redis |
-| AI | OpenAI, Chimege (Mongolian STT/TTS) |
+| AI | Groq (GPT-OSS + Whisper) or OpenAI, Chimege (Mongolian STT/TTS) |
+| Calls | Twilio Voice |
+| Hosting | Vercel + Supabase |
 
 ## 📁 Structure
 ```
