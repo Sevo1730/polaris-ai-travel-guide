@@ -6,6 +6,8 @@ Polaris is an AI-powered travel guide for independent travelers in Mongolia. Ins
 
 > Team project built during **Pinecone Academy — PineQuest S4** (team 3).
 
+> **🇲🇳 Товчоор:** Polaris нь Монголд ирсэн жуулчдад зориулсан AI хөтөч апп. AI хөтөчтэй чатлах, Монгол↔Англи дуут орчуулга хийх, яаралтай үед оператортой орчуулгатайгаар ярих SOS дуудлага хийх боломжтой.
+
 ## 📱 Screenshots
 
 | Sign in | Home | AI Guide | Interpreter | SOS |
