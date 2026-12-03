@@ -2,9 +2,10 @@ import { createClient } from "@/lib/supabase";
 
 // Shared demo account so the "Enter demo" buttons create a REAL Supabase session
 // (sign in) instead of just routing — that way Sign out has a session to clear.
-// It's a throwaway demo login, hence the credentials live in the client.
-export const DEMO_EMAIL = "sarus0659@gmail.com";
-export const DEMO_PASSWORD = "Sevosama";
+// Set in .env.local / Vercel (not committed). NOTE: NEXT_PUBLIC_ values ship to the
+// browser, so use a demo-only password that isn't used anywhere else.
+export const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "";
+export const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "";
 
 // Per-judge logins (login buttons 1-6). These are ORDINARY user accounts — they do
 // NOT get the demo route / presenter controls (that stays sevo-only, DEMO_EMAIL).
@@ -20,6 +21,7 @@ export const JUDGE_ACCOUNTS: { email: string; password: string }[] = [
 
 // Sign in the demo account. Returns an error message, or null on success.
 export async function signInDemo(): Promise<string | null> {
+  if (!DEMO_EMAIL || !DEMO_PASSWORD) return "Demo account is not configured";
   const { error } = await createClient().auth.signInWithPassword({
     email: DEMO_EMAIL,
     password: DEMO_PASSWORD,
